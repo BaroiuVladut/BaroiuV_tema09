@@ -1,0 +1,29 @@
+1. Utilizați pentru texturare imagini cu transparență și fără. Ce observați?
+
+JPG: Fișierul nu suportă transparență (canal alpha). Textura se aplică opac și integral pe suprafața obiectului 3D.
+PNG: Fișierul suportă transparență (canal alpha). Pentru ca transparența să fie vizibilă în scenă, este obligatorie activarea blending-ului (glEnable(GL_BLEND)) în setările OpenGL. În lipsa acestei setări, părțile transparente vor apărea opace.
+
+
+
+2. Ce formate de imagine pot fi aplicate în procesul de texturare în OpenGL?
+
+Texturile sunt încărcate utilizând facilitățile .NET (System.Drawing.Bitmap), permițând utilizarea oricărui format suportat de această clasă.
+Formate uzuale: JPEG, PNG, BMP, GIF, TIFF.
+Indiferent de formatul sursă, datele sunt convertite intern de către OpenGL în formatul RGBA (inclusiv canalul Alpha).
+
+
+
+3. Specificați ce se întâmplă atunci când se modifică culoarea (prin manipularea canalelor RGB) a obiectului texturat.
+
+Culoarea texturii este modulată (înmulțită) cu culoarea curentă setată prin funcția GL.Color3() a obiectului.
+Culoare albă (1, 1, 1): Textura rămâne neschimbată, deoarece componentele ei se înmulțesc cu 1.
+Culoare diferită de alb (e.g., Roșu pur): Textura capătă o tentă dominantă în culoarea aleasă. De exemplu, setarea roșului elimină componentele verde și albastru din textură, păstrând doar intensitatea componentelor roșii din textura originală.
+
+
+4. Ce deosebiri există între scena ce utilizează obiecte texturate în modul iluminare activat, respectiv dezactivat?
+Iluminare activată: Scena devine mult mai realistă și obiectul texturat capătă volum. Textura este influențată de componentele luminii (ambientală, difuză și speculară), rezultând umbre, zone luminoase și reflexii. 
+Fețele orientate către sursa de lumină sunt mai luminoase, în timp ce fețele opuse sunt mai întunecate, conferind un aspect tridimensional.
+
+Iluminare dezactivată: Obiectul este desenat fără efecte de lumină. Textura este afișată uniform pe toate fețele, fără nicio variație de culoare sau intensitate. Acest lucru face ca aspectul obiectului să fie plat și mai puțin realist, deși procesul de randare este mai rapid.
+
+
